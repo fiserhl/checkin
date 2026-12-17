@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://akegekomjwggrvpphxog.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Classroom check-in screen | Else School of Management</title>
+<link rel="icon" href="assets/img/purple_shield.png">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="present">
+<header class="topbar">
+  <img src="assets/img/ESOM_Logo_white.png" width="560" height="132" alt="The Else School of Management, Millsaps College">
+  <span class="spacer"></span>
+  <div class="btn-row no-print">
+    <button class="btn on-dark secondary" type="button" id="btn-full">Full screen</button>
+    <button class="btn on-dark secondary" type="button" id="btn-end" hidden>End check-in</button>
+    <a class="btn on-dark" href="instructor.html" id="link-back">Dashboard</a>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div id="loading"><h1 tabindex="-1" id="h-loading">Loading the check-in screen</h1></div>
+
+  <div class="qr-card" id="qr-card" hidden>
+    <div id="qr" role="img" aria-label="Check-in code. Scan with a phone camera. A typed backup code is available from the instructor."></div>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+  </div>
+
+  <div class="info" id="info" hidden>
+    <h1 id="h-scan" tabindex="-1">Scan to check in</h1>
+    <p class="course" id="course"></p>
+    <ol class="steps">
+      <li>Open your phone's camera.</li>
+      <li>Point it at the code.</li>
+      <li>Tap the link that appears.</li>
+    </ol>
+    <p class="late-line" id="late-line" hidden></p>
+    <div class="count" id="count" aria-hidden="true">0</div>
+    <p class="count-label" id="count-label" role="status" aria-live="polite"></p>
+    <div class="backup">
+      <button class="btn on-dark secondary" type="button" id="btn-backup" aria-expanded="false" aria-controls="backup-box">Show backup code</button>
+      <div id="backup-box" hidden>
+        <p>No camera? Go to <strong id="backup-url"></strong> and enter:
+          <span class="digits" id="backup-digits" aria-live="off"></span></p>
+      </div>
+    </div>
+    <p class="conn" id="conn" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="closed-card" id="closed" hidden>
+    <h1 id="h-closed" tabindex="-1">Check-in is closed</h1>
+    <p id="closed-detail"></p>
+    <div class="btn-row" id="closed-actions"></div>
+  </div>
+</main>
+
+<script src="assets/config.js"></script>
+<script src="assets/supabase.js"></script>
+<script src="assets/qrcode.js"></script>
+<script src="assets/staff.js"></script>
+<script src="assets/present.js"></script>
+</body>
+</html>

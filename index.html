@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://akegekomjwggrvpphxog.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Class check-in | Else School of Management</title>
+<link rel="icon" href="assets/img/purple_shield.png">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="student">
+<header class="banner">
+  <div class="banner-inner">
+    <img class="logo" src="assets/img/ESOM_Logo_white.png" width="560" height="132" alt="The Else School of Management, Millsaps College">
+  </div>
+</header>
+<div class="banner-rule"></div>
+
+<main class="narrow" id="main">
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+  <section id="view-loading" aria-labelledby="h-loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <h1 id="h-loading" class="center" tabindex="-1">Checking you in</h1>
+    <p class="center muted">This takes a second or two.</p>
+  </section>
+
+  <section id="view-code" hidden aria-labelledby="h-code">
+    <h1 id="h-code" tabindex="-1">Class check-in</h1>
+    <p id="code-lead">Point your phone's camera at the code on the classroom screen, then tap the link that appears.</p>
+    <div id="code-error" class="notice error" role="alert" hidden></div>
+    <form id="form-code" novalidate>
+      <div class="field">
+        <label for="typed">No camera? Enter the backup code
+          <span class="hint">Your instructor can show an 8-digit code on the screen.</span>
+        </label>
+        <input class="code-input" id="typed" name="typed" type="text" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000" aria-describedby="code-error">
+      </div>
+      <button class="btn big" type="submit" id="btn-code">Check in</button>
+    </form>
+  </section>
+
+  <section id="view-register" hidden aria-labelledby="h-register">
+    <h1 id="h-register" tabindex="-1">First time on this phone</h1>
+    <p>Enter your Millsaps email so we can find you on the roster for <strong id="reg-course">this class</strong>. You only do this once; after today this phone is recognized.</p>
+    <div id="reg-error" class="notice error" role="alert" hidden></div>
+    <form id="form-register" novalidate>
+      <div class="field">
+        <label for="email">Millsaps email</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="reg-error">
+      </div>
+      <button class="btn big" type="submit" id="btn-register">Check in</button>
+    </form>
+  </section>
+
+  <section id="view-done" hidden aria-labelledby="h-done">
+    <svg class="big-mark" viewBox="0 0 104 104" aria-hidden="true" focusable="false">
+      <circle cx="52" cy="52" r="50" fill="#21145F"/>
+      <path d="M30 54 l15 15 l30 -32" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1 id="h-done" class="center" tabindex="-1">You're checked in</h1>
+    <p id="done-detail" class="center"></p>
+    <div class="who-card">
+      <dl>
+        <dt>Name</dt><dd id="done-name"></dd>
+        <dt>Class</dt><dd id="done-course"></dd>
+        <dt>Time</dt><dd id="done-time"></dd>
+        <dt>Status</dt><dd id="done-status"></dd>
+      </dl>
+    </div>
+    <p class="center muted">Not you? Tell your instructor. You can close this page.</p>
+  </section>
+
+  <section id="view-message" hidden aria-labelledby="h-message">
+    <h1 id="h-message" tabindex="-1"></h1>
+    <p id="message-body"></p>
+    <div class="btn-row">
+      <button class="btn" type="button" id="btn-retry" hidden>Try again</button>
+      <button class="btn secondary" type="button" id="btn-usecode">Enter the backup code</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site narrow">
+  <p>This page records your name, Millsaps email and check-in time for your instructor's attendance records. Your phone keeps a random key so it is recognized next time. It does not collect your location.</p>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/student.js"></script>
+</body>
+</html>

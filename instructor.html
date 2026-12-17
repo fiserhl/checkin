@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://akegekomjwggrvpphxog.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Attendance dashboard | Else School of Management</title>
+<link rel="icon" href="assets/img/purple_shield.png">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to main content</a>
+<header class="banner">
+  <div class="banner-inner">
+    <img class="logo" src="assets/img/ESOM_Logo_white.png" width="560" height="132" alt="The Else School of Management, Millsaps College">
+    <span class="spacer"></span>
+    <span class="who" id="who" hidden></span>
+    <button class="btn on-dark secondary" type="button" id="btn-signout" hidden>Sign out</button>
+  </div>
+</header>
+<div class="banner-rule"></div>
+
+<main id="app" tabindex="-1">
+  <p class="muted">Loading the attendance dashboard.</p>
+</main>
+
+<footer class="site">
+  <p>Attendance records are student education records. Sign out when you finish on a shared computer, and store any downloaded files with your other class records.</p>
+</footer>
+
+<noscript><p>This page needs JavaScript turned on.</p></noscript>
+<script src="assets/config.js"></script>
+<script src="assets/supabase.js"></script>
+<script src="assets/roster-parse.js"></script>
+<script src="assets/staff.js"></script>
+<script src="assets/instructor.js"></script>
+</body>
+</html>
